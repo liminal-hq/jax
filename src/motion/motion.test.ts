@@ -205,7 +205,7 @@ describe('props', () => {
 });
 
 describe('book, page, thumb and roll channels', () => {
-  const bookAway: Mood[] = ['checking', 'fishing', 'tea', 'party', 'printing', 'nap'];
+  const bookOut: Mood[] = ['flipping', 'writing'];
 
   it('keeps every new channel finite through every mood', () => {
     for (const mood of MOODS) {
@@ -219,25 +219,27 @@ describe('book, page, thumb and roll channels', () => {
     }
   });
 
-  it('puts the book away in the moods that hold something else, and shows it otherwise', () => {
+  it('brings the book out only in the moods that use it, moving or still', () => {
     for (const mood of MOODS) {
       const motion = engine();
       motion.setMood(mood);
       const last = run(motion, 3)[359];
-      if (bookAway.includes(mood)) expect(last.propBook, mood).toBeLessThan(0.05);
-      else expect(last.propBook, mood).toBeGreaterThan(0.95);
+      if (bookOut.includes(mood)) expect(last.propBook, mood).toBeGreaterThan(0.95);
+      else expect(last.propBook, mood).toBeLessThan(0.05);
+      const still = defaultPatterns.find((p) => p.mood === mood)!;
+      const pose = still.target({ t: 0, random: () => 0.5, reducedMotion: true });
+      expect(pose.propBook ?? 0, `${mood} still`).toBe(bookOut.includes(mood) ? 1 : 0);
     }
   });
 
-  it('ramps the book away and back without wobbling', () => {
+  it('ramps the book out and away without wobbling', () => {
     const motion = engine();
-    motion.setMood('tea');
+    motion.setMood('writing');
+    const out = run(motion, 4).map((p) => p.propBook);
+    for (let i = 1; i < out.length; i++) expect(out[i]).toBeGreaterThanOrEqual(out[i - 1] - 1e-9);
+    motion.setMood('chill');
     const away = run(motion, 4).map((p) => p.propBook);
     for (let i = 1; i < away.length; i++) expect(away[i]).toBeLessThanOrEqual(away[i - 1] + 1e-9);
-    motion.setMood('chill');
-    const back = run(motion, 4).map((p) => p.propBook);
-    for (let i = 1; i < back.length; i++)
-      expect(back[i]).toBeGreaterThanOrEqual(back[i - 1] - 1e-9);
   });
 
   it('raises the thumb with the arm and lowers it again, each monotonic', () => {

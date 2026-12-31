@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/licence-Apache--2.0%20OR%20MIT-3fb950" alt="Licence: Apache-2.0 OR MIT">
 </p>
 
-Jax 🦦 is the Liminal HQ companion: a small 3D otter holding a book. He reacts to what an app is doing with calm, spring-smoothed moods, and falls back to a simple SVG otter when WebGL is unavailable. He is always optional and never takes focus.
+Jax 🦦 is the Liminal HQ companion: a small 3D otter with empty paws until a mood gives him something to hold, such as a book, a mug or a fishing rod. He reacts to what an app is doing with calm, spring-smoothed moods, and falls back to a simple SVG otter when WebGL is unavailable. He is always optional and never takes focus.
 
 > **Status:** early development. See `AGENTS.md` for the layout and `src/types.ts` for the contract.
 

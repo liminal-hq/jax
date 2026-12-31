@@ -52,8 +52,8 @@ export const IDLE_ROTATION: readonly Mood[] = ['chill', 'flipping', 'fishing', '
  * - `eyeOpen`: 1 is open, 0 is shut.
  * - `lookX`, `lookY`: where the eyes glance, positive is right and up as the viewer sees it.
  * - `pageFlip`: 0 to 1 swing of the loose page across the book.
- * - `propBook` is presence of the book he holds and is 1 at rest. `propThumb` is presence of the
- *   raised thumb. The other `prop*` channels are presence of one prop each.
+ * - `propBook` is presence of the book he reads and writes in. `propThumb` is presence of the
+ *   raised thumb. The other `prop*` channels are presence of one prop each. All are 0 at rest.
  */
 export const POSE_CHANNELS = [
   'bodyBob',
@@ -96,11 +96,11 @@ export const PROP_CHANNELS: readonly PoseChannel[] = POSE_CHANNELS.filter((c) =>
   c.startsWith('prop')
 );
 
-/** The resting pose: eyes open and the book showing, everything else at zero. */
+/** The resting pose: eyes open and paws empty, everything else at zero. */
 export function neutralPose(): Pose {
   const pose = {} as Pose;
   for (const channel of POSE_CHANNELS) {
-    pose[channel] = channel === 'eyeOpen' || channel === 'propBook' ? 1 : 0;
+    pose[channel] = channel === 'eyeOpen' ? 1 : 0;
   }
   return pose;
 }

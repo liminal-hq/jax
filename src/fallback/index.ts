@@ -64,9 +64,12 @@ function buildSvg(doc: Document, options: JaxOptions): SVGElement {
       el(doc, 'ellipse', { cx: 100, cy: 146, rx: 26, ry: 36, fill: cream }),
       el(doc, 'ellipse', { cx: 80, cy: 188, rx: 14, ry: 6, fill: furDark }),
       el(doc, 'ellipse', { cx: 120, cy: 188, rx: 14, ry: 6, fill: furDark }),
-      el(doc, 'rect', { x: 74, y: 128, width: 52, height: 34, rx: 3, fill: book }),
-      el(doc, 'rect', { x: 78, y: 131, width: 44, height: 28, rx: 2, fill: pages }),
-      el(doc, 'rect', { x: 99, y: 131, width: 2, height: 28, fill: furDark }),
+      prop_(
+        'book',
+        el(doc, 'rect', { x: 74, y: 128, width: 52, height: 34, rx: 3, fill: book }),
+        el(doc, 'rect', { x: 78, y: 131, width: 44, height: 28, rx: 2, fill: pages }),
+        el(doc, 'rect', { x: 99, y: 131, width: 2, height: 28, fill: furDark })
+      ),
       el(
         doc,
         'g',

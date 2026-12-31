@@ -34,6 +34,18 @@ describe('fallback Jax', () => {
     }
   });
 
+  it('keeps the book out of sight except while he reads or writes', () => {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    createFallbackJax(host, {});
+    expect(host.querySelectorAll('.lq-jax-prop-book')).toHaveLength(1);
+    const css = document.getElementById(FALLBACK_STYLE_ID)!.textContent!;
+    for (const mood of MOODS) {
+      const shown = css.includes(`[data-mood='${mood}'] .lq-jax-prop-book`);
+      expect(shown, mood).toBe(mood === 'flipping' || mood === 'writing');
+    }
+  });
+
   it('draws cheeks and a hat only when the skin asks for them', () => {
     const draw = (skin?: Partial<Skin>) => {
       const host = document.createElement('div');

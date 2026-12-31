@@ -11,6 +11,7 @@
 export const FALLBACK_STYLE_ID = 'lq-jax-fallback-styles';
 
 const PROP_MOODS: Record<string, string[]> = {
+  book: ['flipping', 'writing'],
   page: ['flipping'],
   pencil: ['writing'],
   magnifier: ['checking'],
