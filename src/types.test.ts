@@ -44,11 +44,9 @@ describe('the contract', () => {
     expect(PROP_CHANNELS).not.toContain('bodyRoll');
   });
 
-  it('shows the book at rest and nothing else', () => {
+  it('rests with empty paws: no book and no other prop', () => {
     const pose = neutralPose();
-    expect(pose.propBook).toBe(1);
-    const others = PROP_CHANNELS.filter((c) => c !== 'propBook').map((c) => pose[c]);
-    expect(others.every((v) => v === 0)).toBe(true);
+    for (const channel of PROP_CHANNELS) expect(pose[channel], channel).toBe(0);
   });
 
   it('keeps transient, sustained and idle moods inside the mood list and apart', () => {

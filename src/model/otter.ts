@@ -49,8 +49,8 @@ export const PROP_NAMES = [
 export type PropName = (typeof PROP_NAMES)[number];
 
 /**
- * The pose channel that drives each prop's presence. The book he holds is not a prop: it has its
- * own channel, `propBook`, and is shown at rest.
+ * The pose channel that drives each prop's presence. The book is not in this list: it has its own
+ * channel, `propBook`, and stays away until a mood brings it out.
  */
 export const PROP_CHANNEL: Record<PropName, PoseChannel> = {
   page: 'propPage',
@@ -185,7 +185,7 @@ export function buildOtter(skin: Skin): OtterRig {
     );
   }
 
-  // The crimson book held against the belly
+  // The crimson book, held against the belly while he reads or writes
   const book = new Group();
   book.position.set(0, -1.02, 0.6);
   book.rotation.x = -0.25;

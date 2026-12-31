@@ -51,25 +51,25 @@ describe('otter rig', () => {
   });
 
   it('has a prop for every prop channel', () => {
-    // The book he holds has its own channel and is not one of the swappable props
+    // The book has its own channel and is not one of the swappable props
     const expected = PROP_CHANNELS.filter((c) => c !== 'propBook');
     expect(PROP_NAMES.map((n) => PROP_CHANNEL[n]).sort()).toEqual([...expected].sort());
   });
 
-  it('shows the book at rest, shrinks it away with `propBook` and brings it back', () => {
+  it('has no book at rest, brings it out with `propBook` and puts it away again', () => {
     const rig = buildOtter(defaultSkin);
-    rig.apply(neutralPose());
+    expect(rig.book.visible).toBe(false);
+    const reading = neutralPose();
+    reading.propBook = 1;
+    rig.apply(reading);
     expect(rig.book.visible).toBe(true);
     expect(rig.book.scale.x).toBeCloseTo(1, 5);
-    const away = neutralPose();
-    away.propBook = 0;
-    rig.apply(away);
-    expect(rig.book.visible).toBe(false);
-    // Other props do not move the book any more
-    const hat = neutralPose();
-    hat.propHat = 1;
-    rig.apply(hat);
+    // Other props do not move the book
+    reading.propHat = 1;
+    rig.apply(reading);
     expect(rig.book.visible).toBe(true);
+    rig.apply(neutralPose());
+    expect(rig.book.visible).toBe(false);
   });
 
   it('shows the thumb with `propThumb` and nothing else', () => {
